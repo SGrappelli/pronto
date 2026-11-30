@@ -31,6 +31,14 @@ function createSmtpTransport() {
   })
 }
 
+// ─── Ошибка провайдера ────────────────────────────────────────────────────────
+
+function providerError(provider: string, err: unknown): { error: string } {
+  const message = err instanceof Error ? err.message : String(err)
+  console.error(`[mailer/${provider}] Error:`, message)
+  return { error: message }
+}
+
 // ─── Главная функция отправки ─────────────────────────────────────────────────
 
 export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?: string }> {
@@ -46,9 +54,7 @@ export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?:
       })
       return { id: info.messageId }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error('[mailer/smtp] Error:', message)
-      return { error: message }
+      return providerError('smtp', err)
     }
   }
 
@@ -65,9 +71,7 @@ export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?:
       if (error) return { error: error.message }
       return { id: data?.id }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error('[mailer/resend] Error:', message)
-      return { error: message }
+      return providerError('resend', err)
     }
   }
 
