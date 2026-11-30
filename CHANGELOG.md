@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Mailkube as an email provider** (`@mailkube/mailkube-node`, a new dependency). Set
+  `MAILKUBE_API_KEY` and `MAILKUBE_FROM_EMAIL` (an address on the API key's domain) in `.env`. SMTP
+  still takes priority when `SMTP_HOST` is set; Mailkube takes priority over Resend, so the
+  `RESEND_API_KEY` placeholder from `.env.example` can stay.
+
 ### Changed
 
 - **Node.js 22.** The Docker image and CI move from Node 20, which reached end of life in April 2026,

@@ -43,7 +43,7 @@ Sin cuotas mensuales. Sin comisiones sobre tus ventas. Tus datos se quedan en tu
 - **Framework**: [Next.js 16](https://nextjs.org) — App Router, Server Actions, Server Components
 - **Base de datos**: [Supabase](https://supabase.com) — PostgreSQL + Auth + Row Level Security
 - **UI**: [Tailwind CSS](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com) (Radix UI)
-- **Email**: [Resend](https://resend.com) o cualquier servidor SMTP
+- **Email**: [Resend](https://resend.com), [Mailkube](https://mailkube.com) o cualquier servidor SMTP
 - **Mensajería**: Telegram Bot API · Viber Bot API · Meta WhatsApp Cloud API
 - **i18n**: [next-intl](https://next-intl-docs.vercel.app) — inglés por defecto, fácilmente extensible
 - **Despliegue**: Docker + Docker Compose
@@ -125,6 +125,10 @@ RESEND_FROM_EMAIL=Pronto <noreply@tudominio.com>
 # SMTP_USER=tu@gmail.com
 # SMTP_PASS=tu-contraseña-de-app
 # SMTP_FROM=Pronto <tu@gmail.com>
+
+# Opción C: Mailkube (tiene prioridad sobre Resend; SMTP sigue primero)
+# MAILKUBE_API_KEY=mk_xxxxxxxxxxxx
+# MAILKUBE_FROM_EMAIL=Pronto <noreply@tudominio.com>   # del dominio de la clave
 
 # ── Cron secret (protege /api/cron/notify) ───────────
 CRON_SECRET=reemplazar-con-cadena-aleatoria
@@ -361,7 +365,7 @@ pronto/
 ├── lib/
 │   ├── supabase/        # Helpers de cliente y servidor
 │   ├── email.ts         # Plantillas de email + envío
-│   ├── mailer.ts        # Transporte Resend / SMTP
+│   ├── mailer.ts        # Transporte Resend / SMTP / Mailkube
 │   ├── telegram.ts      # Telegram Bot API + plantillas
 │   ├── viber.ts         # Viber Bot API + plantillas
 │   ├── whatsapp.ts      # Meta WhatsApp Cloud API + plantillas
