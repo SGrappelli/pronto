@@ -2,7 +2,7 @@
  * lib/email.ts
  *
  * Высокоуровневые функции отправки email + HTML-шаблоны.
- * Транспорт (Resend / SMTP) определяется в lib/mailer.ts через env-переменные.
+ * Транспорт (SMTP / Mailkube / Resend) определяется в lib/mailer.ts через env-переменные.
  */
 
 import { sendMail, getFromAddress } from './mailer'

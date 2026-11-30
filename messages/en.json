@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Set up notifications",
       "subheading": "Email is ready out of the box. Optionally connect Telegram, Viber, or WhatsApp later in Settings → Notifications.",
-      "emailChannel": "Email (Resend / SMTP)",
+      "emailChannel": "Email (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Booking confirmations & reminders",
       "emailChannelStatus": "Auto-enabled",
       "messengerChannel": "Telegram · Viber · WhatsApp",

@@ -53,7 +53,7 @@ Auto repair shops · Cafes · Tattoo studios · Retail shops & kiosks
 - Stock movement history per product
 
 ### 🔔 Omnichannel Notifications (free, your own credentials)
-- Email (Resend / SMTP)
+- Email (Resend / SMTP / Mailkube)
 - Telegram Bot
 - WhatsApp (Meta Cloud API)
 - Viber Bot
@@ -159,6 +159,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 # Email notifications (choose one)
 RESEND_API_KEY=re_xxxxxxxxxxxx
 # or SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM
+# or MAILKUBE_API_KEY / MAILKUBE_FROM_EMAIL
 
 # Cron (protects /api/cron/notify)
 CRON_SECRET=replace-with-random-string
@@ -178,7 +179,7 @@ Messenger credentials (Telegram, WhatsApp, Viber) are configured per-business in
 | Database | Supabase (PostgreSQL) with RLS |
 | Auth | Supabase Auth (Email + Google OAuth) |
 | Storage | Supabase Storage (product photos, business logos) |
-| Notifications | Resend/SMTP + Telegram Bot API + Meta WhatsApp Cloud API + Viber Bot API |
+| Notifications | Resend/SMTP/Mailkube + Telegram Bot API + Meta WhatsApp Cloud API + Viber Bot API |
 | i18n | next-intl — EN / ES / PT |
 | Deployment | Docker Compose |
 

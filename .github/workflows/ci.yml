@@ -18,7 +18,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -32,7 +32,7 @@ jobs:
       - name: Run migration checks
         run: npm test
 
-      # Unit tests (Vitest): the owner-chat link token, the Telegram/Viber webhooks and the link route.
+      # Unit tests (Vitest): the owner-chat link token, the Telegram/Viber webhooks, the link route and the mailer.
       - name: Run unit tests
         run: npm run test:unit
         env:
