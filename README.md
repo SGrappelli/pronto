@@ -103,6 +103,8 @@ docker-compose up -d
 
 Open http://localhost:3000
 
+`.env` is never copied into the image: `docker-compose.yml` passes the public build-time values as build args (if you run `docker build` yourself, pass them with `--build-arg`), and everything else is read at runtime.
+
 ### Supabase Setup
 
 1. Create a project at [supabase.com](https://supabase.com)

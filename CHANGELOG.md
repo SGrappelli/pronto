@@ -5,6 +5,14 @@ All notable changes to Pronto (self-hosted) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- The Docker image no longer contains your `.env` file (it included `SUPABASE_SERVICE_ROLE_KEY` and other
+  secrets). Rebuild with `docker compose up -d --build` and remove old images (`docker image prune`).
+  If you ever pushed or shared an image you built, rotate the keys from your `.env`.
+
 ## [1.2.1] - 2026-10-22
 
 ### Security

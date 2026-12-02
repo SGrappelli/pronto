@@ -1,0 +1,22 @@
+# Secrets: nothing from any .env file may end up in an image layer.
+# Public build-time values are passed as build args (see docker-compose.yml).
+**/.env*
+**/*.pem
+
+# Installed or generated inside the image
+**/node_modules
+.next
+public/sw.js
+**/*.tsbuildinfo
+**/npm-debug.log*
+
+# Not needed to build or run the app
+.git
+.github
+.vscode
+.idea
+.claude
+supabase/.temp
+coverage
+tests
+docs
