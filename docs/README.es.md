@@ -398,6 +398,14 @@ Contacto: [ukv2179@gmail.com](mailto:ukv2179@gmail.com) o abre un issue con la e
 
 ---
 
+## Apoya el proyecto
+
+Pronto lo desarrolla y mantiene un solo desarrollador. Si la versión self-hosted te resulta útil, puedes apoyar su desarrollo con una donación única: **[Donar](https://app.lava.top/trypronto?tabId=donate)**.
+
+La página de donación está en lava.top, la misma plataforma de pagos que usan las suscripciones de Pronto Cloud, por eso también verás allí los planes de la nube. ¿Prefieres no administrar tu propio servidor? [trypronto.app](https://trypronto.app) tiene un plan gratuito, y los planes de pago también financian la versión open source.
+
+---
+
 ## Contribuir
 
 Consulta [CONTRIBUTING.md](../CONTRIBUTING.md) para la configuración de desarrollo y las pautas de contribución.

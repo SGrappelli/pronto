@@ -398,6 +398,14 @@ Contato: [ukv2179@gmail.com](mailto:ukv2179@gmail.com) ou abra uma issue com a l
 
 ---
 
+## Apoie o projeto
+
+O Pronto é desenvolvido e mantido por um único desenvolvedor. Se a versão self-hosted é útil para você, pode apoiar o desenvolvimento com uma doação única: **[Doar](https://app.lava.top/trypronto?tabId=donate)**.
+
+A página de doação fica no lava.top, a mesma plataforma de pagamento das assinaturas do Pronto Cloud, por isso você também verá lá os planos da nuvem. Prefere não manter seu próprio servidor? O [trypronto.app](https://trypronto.app) tem um plano gratuito, e os planos pagos também financiam a versão open source.
+
+---
+
 ## Contribuindo
 
 Consulte [CONTRIBUTING.md](../CONTRIBUTING.md) para a configuração do ambiente de desenvolvimento e as diretrizes de contribuição.
