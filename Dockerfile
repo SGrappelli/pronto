@@ -18,6 +18,18 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+
+# .env is not part of the build context (.dockerignore). Values that Next.js bakes in at
+# build time arrive as build args; docker-compose.yml takes them from your .env.
+# Never add a secret here: runtime secrets come from env_file.
+ARG NEXT_PUBLIC_DEPLOYMENT_MODE
+ARG NEXT_PUBLIC_SUPABASE_URL
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
+ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_APP_URL
+ARG NEXT_PUBLIC_ROOT_DOMAIN
+ARG APP_DOMAIN
+
 RUN npm run build
 
 # ── Production runner ─────────────────────────────
