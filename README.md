@@ -359,6 +359,14 @@ Contact: [ukv2179@gmail.com](mailto:ukv2179@gmail.com) or open an issue with the
 
 ---
 
+## Support the project
+
+Pronto is built and maintained by a single developer. If the self-hosted version is useful to you, you can support its development with a one-time donation: **[Donate](https://app.lava.top/trypronto?tabId=donate)**.
+
+The donation page is hosted on lava.top — the same payment platform used for Pronto Cloud subscriptions, so you'll see the cloud plans there too. Prefer not to run your own server? [trypronto.app](https://trypronto.app) has a free plan, and paid plans help fund the open-source version.
+
+---
+
 ## Contributing
 
 Pull requests welcome. Please open an issue first to discuss major changes.  
