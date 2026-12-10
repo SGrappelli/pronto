@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Node.js 22.** The Docker image and CI move from Node 20, which reached end of life in April 2026,
+  to Node 22. Docker installs pick it up with `docker compose up -d --build`; a manual install needs
+  Node 22 or later.
+
 ### Security
 
 - The Docker image no longer contains your `.env` file (it included `SUPABASE_SERVICE_ROLE_KEY` and other
