@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Configura le notifiche",
       "subheading": "L'email è già pronta all'uso. Facoltativamente potrai collegare Telegram, Viber o WhatsApp in seguito in Impostazioni → Notifiche.",
-      "emailChannel": "Email (Resend / SMTP)",
+      "emailChannel": "Email (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Conferme di prenotazione e promemoria",
       "emailChannelStatus": "Abilitato automaticamente",
       "messengerChannel": "Telegram · Viber · WhatsApp",

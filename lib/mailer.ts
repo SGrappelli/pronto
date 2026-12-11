@@ -3,13 +3,16 @@
  *
  * Единый транспортный слой для отправки email.
  * Приоритет выбора провайдера:
- *   1. SMTP  — если задан SMTP_HOST
- *   2. Resend — если задан RESEND_API_KEY
- *   3. Console-log — fallback для локальной разработки (письмо не отправляется)
+ *   1. SMTP     — если задан SMTP_HOST
+ *   2. Mailkube — если задан MAILKUBE_API_KEY
+ *   3. Resend   — если задан RESEND_API_KEY
+ *   4. Console-log — fallback для локальной разработки (письмо не отправляется)
  */
 
 import nodemailer from 'nodemailer'
 import { Resend } from 'resend'
+import { Mailkube } from '@mailkube/mailkube-node'
+import pkg from '../package.json'
 
 export interface MailMessage {
   from: string        // "Name <email@domain.com>"
@@ -31,6 +34,14 @@ function createSmtpTransport() {
   })
 }
 
+// ─── Ошибка провайдера ────────────────────────────────────────────────────────
+
+function providerError(provider: string, err: unknown): { error: string } {
+  const message = err instanceof Error ? err.message : String(err)
+  console.error(`[mailer/${provider}] Error:`, message)
+  return { error: message }
+}
+
 // ─── Главная функция отправки ─────────────────────────────────────────────────
 
 export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?: string }> {
@@ -46,9 +57,28 @@ export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?:
       })
       return { id: info.messageId }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error('[mailer/smtp] Error:', message)
-      return { error: message }
+      return providerError('smtp', err)
+    }
+  }
+
+  // — Mailkube —
+  // Проверяется до Resend: .env.example задаёт RESEND_API_KEY заглушкой.
+  if (process.env.MAILKUBE_API_KEY) {
+    try {
+      const mailkube = new Mailkube({
+        apiKey: process.env.MAILKUBE_API_KEY,
+        // Пустое значение из .env означает суффикс по умолчанию.
+        userAgentSuffix: process.env.MAILKUBE_USER_AGENT_SUFFIX || `pronto/${pkg.version}`,
+      })
+      const email = await mailkube.emails.send({
+        from: msg.from,
+        to: msg.to,
+        subject: msg.subject,
+        html: msg.html,
+      })
+      return { id: email.id }
+    } catch (err: unknown) {
+      return providerError('mailkube', err)
     }
   }
 
@@ -65,9 +95,7 @@ export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?:
       if (error) return { error: error.message }
       return { id: data?.id }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error('[mailer/resend] Error:', message)
-      return { error: message }
+      return providerError('resend', err)
     }
   }
 
@@ -87,7 +115,8 @@ export async function sendMail(msg: MailMessage): Promise<{ id?: string; error?:
  *  "Pronto <noreply@...>" → "Ananda <noreply@...>"
  */
 export function getFromAddress(businessName?: string): string {
-  const base = process.env.RESEND_FROM_EMAIL ?? process.env.SMTP_FROM ?? 'Pronto <noreply@trypronto.app>'
+  // MAILKUBE_FROM_EMAIL первым: RESEND_FROM_EMAIL в .env.example задан заглушкой.
+  const base = process.env.MAILKUBE_FROM_EMAIL ?? process.env.RESEND_FROM_EMAIL ?? process.env.SMTP_FROM ?? 'Pronto <noreply@trypronto.app>'
   if (!businessName) return base
   // Заменяем всё до '<' на имя бизнеса, сохраняя email-адрес
   return base.replace(/^[^<]*</, `${businessName} <`)

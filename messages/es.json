@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Configura las notificaciones",
       "subheading": "El correo funciona desde el primer momento. Opcionalmente conecta Telegram, Viber o WhatsApp después en Configuración → Notificaciones.",
-      "emailChannel": "Correo electrónico (Resend / SMTP)",
+      "emailChannel": "Correo electrónico (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Confirmaciones y recordatorios de reservas",
       "emailChannelStatus": "Activado automáticamente",
       "messengerChannel": "Telegram · Viber · WhatsApp",

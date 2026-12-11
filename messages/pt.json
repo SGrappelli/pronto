@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Configure as notificações",
       "subheading": "O e-mail funciona desde o início. Opcionalmente conecte Telegram, Viber ou WhatsApp depois em Configurações → Notificações.",
-      "emailChannel": "E-mail (Resend / SMTP)",
+      "emailChannel": "E-mail (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Confirmações e lembretes de agendamentos",
       "emailChannelStatus": "Ativado automaticamente",
       "messengerChannel": "Telegram · Viber · WhatsApp",
