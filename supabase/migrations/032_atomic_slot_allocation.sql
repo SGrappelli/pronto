@@ -33,7 +33,7 @@
 --
 --    No employees.location_id in this repo (no locations/multi-location
 --    feature here) — nothing to consider, unlike the SaaS repo's known
---    Agency-tier limitation.
+--    Business-tier limitation.
 --
 --    Manual "unassign" carve-out: this repo has the identical dashboard
 --    feature (PATCH /api/appointments/[id] with employee_id: null →

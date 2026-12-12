@@ -8,13 +8,16 @@ import { Badge } from '@/components/ui/badge'
 import { Plus, Pencil, Trash2, Check, Loader2, CheckCircle2, AlertCircle, Users, Eye, EyeOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { MODULES, ModuleKey } from '@/lib/modules'
+import { checkEmployeeLimit, checkServiceLimit } from '@/lib/plan-limits'
 
 const clean = (s: string, max = 500) => s?.trim().slice(0, max) ?? ''
 
 interface Business {
   id: string; name: string; slug: string; type: string | null; phone: string | null
   email: string | null; address: string | null; timezone: string; currency: string; plan: string
-  plan_expires_at: string | null
+  plan_id: string | null; plan_expires_at: string | null
+  subscription_status: string | null; trial_ends_at: string | null
+  current_period_end: string | null; grace_period_ends_at: string | null
   telegram_bot_token: string | null; viber_bot_token: string | null
   owner_whatsapp: string | null
   email_provider: string | null
@@ -267,6 +270,20 @@ export function SettingsTabs({ business: initial, services: initServices, employ
       await supabase.from('services').update(sanitizedForm).eq('id', editingSvc)
       setServices((prev) => prev.map((s) => s.id === editingSvc ? { ...s, ...sanitizedForm } as Service : s))
     } else {
+      try {
+        const check = await checkServiceLimit(supabase, biz.id, biz.plan_id ?? biz.plan, {
+          plan_id: biz.plan_id, subscription_status: biz.subscription_status,
+          trial_ends_at: biz.trial_ends_at, current_period_end: biz.current_period_end,
+          grace_period_ends_at: biz.grace_period_ends_at, plan_expires_at: biz.plan_expires_at,
+        })
+        if (!check.allowed) {
+          alert(`Your ${check.plan} plan includes up to ${check.limit} service(s) (you have ${check.current}). Upgrade in Settings to add more.`)
+          return
+        }
+      } catch {
+        alert('Could not verify your plan limits. Please try again.')
+        return
+      }
       const { data } = await supabase.from('services').insert({
         business_id: biz.id, name: svcName, description: svcDescription,
         price: svcForm.price!, duration_min: svcForm.duration_min ?? 60, category: svcCategory,
@@ -294,6 +311,21 @@ export function SettingsTabs({ business: initial, services: initServices, employ
       await supabase.from('employees').update(sanitizedEmp).eq('id', editingEmp)
       setEmployees((prev) => prev.map((e) => e.id === editingEmp ? { ...e, ...sanitizedEmp } as Employee : e))
     } else {
+      // Plan quota check (fail-closed)
+      try {
+        const check = await checkEmployeeLimit(supabase, biz.id, biz.plan_id ?? biz.plan, {
+          plan_id: biz.plan_id, subscription_status: biz.subscription_status,
+          trial_ends_at: biz.trial_ends_at, current_period_end: biz.current_period_end,
+          grace_period_ends_at: biz.grace_period_ends_at, plan_expires_at: biz.plan_expires_at,
+        })
+        if (!check.allowed) {
+          alert(`Your ${check.plan} plan includes up to ${check.limit} employee(s) (you have ${check.current}). Upgrade in Settings to add more.`)
+          return
+        }
+      } catch {
+        alert('Could not verify your plan limits. Please try again.')
+        return
+      }
       const { data } = await supabase.from('employees').insert({
         business_id: biz.id, name: empName, role: empForm.role ?? 'employee',
         email: empForm.email ?? null, phone: empForm.phone ?? null,
@@ -676,7 +708,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
             <Button onClick={saveBusiness} disabled={saving || !!slugError}>
               {saving ? t('general.saving') : saved ? <><Check className="w-4 h-4 mr-1" />{t('general.saved')}</> : t('general.saveButton')}
             </Button>
-            <Badge variant="outline">{t('general.planLabel')} {biz.plan}</Badge>
+            <Badge variant="outline">{t('general.planLabel')} {biz.plan_id ?? biz.plan}</Badge>
           </div>
         </div>
 
@@ -1236,7 +1268,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
             <div className="bg-green-50 border border-green-200 rounded-xl p-4">
               <p className="text-sm font-medium text-green-800 mb-1">Self-hosted — All features unlocked</p>
               <p className="text-sm text-green-700">
-                All Pro/Agency features are available to you at no charge.
+                All Pro/Business features are available to you at no charge.
                 Manage your instance via Docker Compose.
               </p>
             </div>

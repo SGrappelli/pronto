@@ -69,10 +69,10 @@ const softwareAppJsonLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Linux, Windows, macOS',
   offers: [
-    { '@type': 'Offer', name: 'Gratis', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Starter', price: '19', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro', price: '39', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Agency', price: '79', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Gratis', price: '0', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Starter', price: '99', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Pro', price: '199', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Business', price: '349', priceCurrency: 'BRL' },
   ],
   isAccessibleForFree: true,
   license: 'https://opensource.org/licenses/MIT',
@@ -88,7 +88,7 @@ const faqJsonLd = {
       name: '¿Pronto es realmente gratuito?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí. La versión self-hosted es gratuita para siempre bajo licencia MIT, sin límites de clientes, empleados ni funciones. La versión en la nube tiene un plan gratuito y planes de pago desde $19 al mes con 14 días de prueba gratis.',
+        text: 'Sí. La versión self-hosted es gratuita para siempre bajo licencia MIT, sin límites de clientes, empleados ni funciones. La versión en la nube tiene un plan gratuito y planes de pago desde R$ 99 al mes con 14 días de prueba gratis.',
       },
     },
     {
@@ -485,11 +485,11 @@ export default function EsPage() {
             <div className={styles.plans}>
               <div className={styles.plan}>
                 <div className={styles.planName}>Gratis</div>
-                <div className={styles.planPrice}>$0</div>
+                <div className={styles.planPrice}>R$ 0</div>
                 <span className={styles.planTrialFree}>Gratis para siempre</span>
-                <div className={styles.planLimit}>1 empleado · 100 clientes</div>
+                <div className={styles.planLimit}>1 empleado · 3 servicios · 20 reservas/mes</div>
                 <ul className={styles.planFeats}>
-                  <li>POS + CRM + Inventario</li>
+                  <li>POS + CRM</li>
                   <li>Notificaciones por Email</li>
                   <li>Página de reservas en línea</li>
                 </ul>
@@ -497,10 +497,10 @@ export default function EsPage() {
               <div className={styles.plan}>
                 <div className={styles.planName}>Starter</div>
                 <div className={styles.planPrice}>
-                  $19<span>/mes</span>
+                  R$ 99<span>/mes</span>
                 </div>
                 <div className={styles.planTrial}>14 días de prueba gratis</div>
-                <div className={styles.planLimit}>3 empleados · 1 000 clientes</div>
+                <div className={styles.planLimit}>5 empleados · 20 servicios · 200 reservas/mes</div>
                 <ul className={styles.planFeats}>
                   <li>+ Telegram y WhatsApp</li>
                   <li>+ Reservas en línea</li>
@@ -510,35 +510,26 @@ export default function EsPage() {
                 <div className={styles.planPopular}>Más popular</div>
                 <div className={styles.planName}>Pro</div>
                 <div className={styles.planPrice}>
-                  $39<span>/mes</span>
+                  R$ 199<span>/mes</span>
                 </div>
                 <div className={styles.planTrial}>14 días de prueba gratis</div>
-                <div className={styles.planLimit}>15 empleados · ilimitado</div>
+                <div className={styles.planLimit}>15 empleados · 50 servicios · 1.000 reservas/mes</div>
                 <ul className={styles.planFeats}>
                   <li>+ Notificaciones por Viber</li>
-                  <li>
-                    + Analíticas <span className={styles.badgeSoon}>Próximamente</span>
-                  </li>
-                  <li>+ Dominio personalizado</li>
-                  <li>
-                    + Programa de fidelización{' '}
-                    <span className={styles.badgeSoon}>Próximamente</span>
-                  </li>
+                  <li>+ Señalización digital</li>
+                  <li>+ Gestión de inventario</li>
                 </ul>
               </div>
               <div className={styles.plan}>
-                <div className={styles.planName}>Agency</div>
+                <div className={styles.planName}>Business</div>
                 <div className={styles.planPrice}>
-                  $79<span>/mes</span>
+                  R$ 349<span>/mes</span>
                 </div>
                 <div className={styles.planTrial}>14 días de prueba gratis</div>
-                <div className={styles.planLimit}>Varias ubicaciones</div>
+                <div className={styles.planLimit}>Empleados, servicios y reservas ilimitados</div>
                 <ul className={styles.planFeats}>
-                  <li>+ White-label</li>
-                  <li>
-                    + Acceso a API <span className={styles.badgeSoon}>Próximamente</span>
-                  </li>
-                  <li>+ Soporte prioritario</li>
+                  <li>Todo lo incluido en Pro</li>
+                  <li>+ Señalización, WhatsApp e inventario</li>
                 </ul>
               </div>
             </div>
@@ -558,7 +549,7 @@ export default function EsPage() {
             <div className={styles.faqA}>
               Sí. La versión self-hosted es gratuita para siempre bajo licencia MIT, sin límites de
               clientes, empleados ni funciones. La versión en la nube tiene un plan gratuito y
-              planes de pago desde $19 al mes con 14 días de prueba gratis.
+              planes de pago desde R$ 99 al mes con 14 días de prueba gratis.
             </div>
           </div>
           <div className={styles.faqItem}>

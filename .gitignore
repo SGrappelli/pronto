@@ -49,6 +49,7 @@ supabase/.temp/
 /public/sw.js
 
 # internal / private files — do not publish
+business_insert.json
 TECHNICAL_AUDIT.md
 Pronto_MVP_v4.docx
 unpacked_docx/

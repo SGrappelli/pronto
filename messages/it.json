@@ -37,26 +37,26 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
-        "limit": "1 dipendente · 100 clienti",
+        "price": "R$ 0",
+        "limit": "1 dipendente · 3 servizi · 20 prenotazioni/mese",
         "cta": "Inizia ora"
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mese",
-        "limit": "3 dipendenti · 1.000 clienti",
+        "price": "R$ 99/mese",
+        "limit": "5 dipendenti · 20 servizi · 200 prenotazioni/mese",
         "cta": "Inizia ora"
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mese",
-        "limit": "15 dipendenti · illimitati",
+        "price": "R$ 199/mese",
+        "limit": "15 dipendenti · 50 servizi · 1.000 prenotazioni/mese",
         "cta": "Inizia ora"
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mese",
-        "limit": "Multi-sede · white-label",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mese",
+        "limit": "Dipendenti, servizi e prenotazioni illimitati",
         "cta": "Contattaci"
       }
     }
@@ -600,7 +600,7 @@
     },
     "services": {
       "empty": "Ancora nessun servizio",
-          "table": {
+      "table": {
         "name": "Nome",
         "category": "Categoria",
         "price": "Prezzo",
@@ -1093,49 +1093,50 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
+        "price": "R$ 0",
         "features": [
           "1 dipendente",
-          "100 clienti",
-          "50 prenotazioni/mese",
-          "POS · CRM · Inventario",
-          "Tutte le notifiche"
+          "3 servizi",
+          "20 prenotazioni/mese",
+          "POS · CRM",
+          "Notifiche email"
         ]
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mese",
+        "price": "R$ 99/mese",
         "features": [
           "5 dipendenti",
-          "Clienti illimitati",
-          "Prenotazioni illimitate"
+          "20 servizi",
+          "200 prenotazioni/mese",
+          "Notifiche WhatsApp"
         ]
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mese",
+        "price": "R$ 199/mese",
         "features": [
           "15 dipendenti",
-          "Clienti illimitati",
-          "Analisi",
-          "Programma fedeltà",
-          "Dominio personalizzato"
+          "50 servizi",
+          "1.000 prenotazioni/mese",
+          "Segnaletica digitale",
+          "Gestione scorte"
         ]
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mese",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mese",
         "features": [
           "Dipendenti illimitati",
-          "Sedi multiple",
-          "White-label",
-          "Accesso API"
+          "Servizi illimitati",
+          "Prenotazioni illimitate",
+          "Segnaletica, WhatsApp e scorte"
         ]
       }
     }
   },
   "newClient": {
-      "title": "Nuovo cliente",
+    "title": "Nuovo cliente",
     "backToClients": "← Clienti",
     "fields": {
       "name": "Nome completo *",
@@ -1158,7 +1159,7 @@
   "analytics": {
     "title": "Analisi",
     "proFeatureTitle": "Analisi — Funzionalità Pro",
-    "proFeatureDesc": "Monitora le entrate, i servizi più richiesti e la crescita dei clienti. Disponibile nei piani Pro e Agency.",
+    "proFeatureDesc": "Monitora le entrate, i servizi più richiesti e la crescita dei clienti. Disponibile nei piani Pro e Business.",
     "upgradeButton": "Passa al piano Pro →",
     "seePlansButton": "Vedi tutte le funzionalità dei piani →",
     "periods": {

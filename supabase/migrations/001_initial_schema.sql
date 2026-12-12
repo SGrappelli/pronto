@@ -16,7 +16,7 @@ create table public.businesses (
   timezone      text not null default 'UTC',
   currency      text not null default 'USD',
   logo_url      text,
-  plan          text not null default 'free' check (plan in ('free','starter','pro','agency')),
+  plan          text not null default 'free' check (plan in ('free','starter','pro','business')),
   plan_expires_at timestamptz,
   telegram_bot_token text,
   viber_bot_token    text,

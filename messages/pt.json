@@ -37,26 +37,26 @@
     "plans": {
       "free": {
         "name": "Grátis",
-        "price": "$0",
-        "limit": "1 funcionário · 100 clientes",
+        "price": "R$ 0",
+        "limit": "1 funcionário · 3 serviços · 20 agendamentos/mês",
         "cta": "Começar"
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mês",
-        "limit": "3 funcionários · 1 000 clientes",
+        "price": "R$ 99/mês",
+        "limit": "5 funcionários · 20 serviços · 200 agendamentos/mês",
         "cta": "Começar"
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mês",
-        "limit": "15 funcionários · ilimitado",
+        "price": "R$ 199/mês",
+        "limit": "15 funcionários · 50 serviços · 1.000 agendamentos/mês",
         "cta": "Começar"
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mês",
-        "limit": "Multiloja · marca branca",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mês",
+        "limit": "Funcionários, serviços e agendamentos ilimitados",
         "cta": "Fale conosco"
       }
     }
@@ -1094,43 +1094,44 @@
     "plans": {
       "free": {
         "name": "Grátis",
-        "price": "$0",
+        "price": "R$ 0",
         "features": [
           "1 funcionário",
-          "100 clientes",
-          "50 agendamentos/mês",
-          "PDV · CRM · Estoque",
-          "Todas as notificações"
+          "3 serviços",
+          "20 agendamentos/mês",
+          "POS · CRM",
+          "Notificações por e-mail"
         ]
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mês",
+        "price": "R$ 99/mês",
         "features": [
           "5 funcionários",
-          "Clientes ilimitados",
-          "Agendamentos ilimitados"
+          "20 serviços",
+          "200 agendamentos/mês",
+          "Notificações por WhatsApp"
         ]
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mês",
+        "price": "R$ 199/mês",
         "features": [
           "15 funcionários",
-          "Clientes ilimitados",
-          "Análises",
-          "Programa de fidelidade",
-          "Domínio personalizado"
+          "50 serviços",
+          "1.000 agendamentos/mês",
+          "Sinalização digital",
+          "Gestão de estoque"
         ]
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mês",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mês",
         "features": [
           "Funcionários ilimitados",
-          "Múltiplas unidades",
-          "Marca branca",
-          "Acesso à API"
+          "Serviços ilimitados",
+          "Agendamentos ilimitados",
+          "Sinalização, WhatsApp e estoque"
         ]
       }
     }
@@ -1159,7 +1160,7 @@
   "analytics": {
     "title": "Análises",
     "proFeatureTitle": "Análises — função Pro",
-    "proFeatureDesc": "Acompanhe receita, serviços mais vendidos e crescimento de clientes. Disponível nos planos Pro e Agency.",
+    "proFeatureDesc": "Acompanhe receita, serviços mais vendidos e crescimento de clientes. Disponível nos planos Pro e Business.",
     "upgradeButton": "Fazer upgrade para Pro →",
     "seePlansButton": "Ver todos os recursos →",
     "periods": {

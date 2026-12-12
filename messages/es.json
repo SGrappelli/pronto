@@ -37,26 +37,26 @@
     "plans": {
       "free": {
         "name": "Gratis",
-        "price": "$0",
-        "limit": "1 empleado · 100 clientes",
+        "price": "R$ 0",
+        "limit": "1 empleado · 3 servicios · 20 reservas/mes",
         "cta": "Comenzar"
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mes",
-        "limit": "3 empleados · 1 000 clientes",
+        "price": "R$ 99/mes",
+        "limit": "5 empleados · 20 servicios · 200 reservas/mes",
         "cta": "Comenzar"
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mes",
-        "limit": "15 empleados · ilimitado",
+        "price": "R$ 199/mes",
+        "limit": "15 empleados · 50 servicios · 1.000 reservas/mes",
         "cta": "Comenzar"
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mes",
-        "limit": "Multisucursal · marca blanca",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mes",
+        "limit": "Empleados, servicios y reservas ilimitados",
         "cta": "Contáctanos"
       }
     }
@@ -1094,43 +1094,44 @@
     "plans": {
       "free": {
         "name": "Gratis",
-        "price": "$0",
+        "price": "R$ 0",
         "features": [
           "1 empleado",
-          "100 clientes",
-          "50 reservas/mes",
-          "POS · CRM · Inventario",
-          "Todas las notificaciones"
+          "3 servicios",
+          "20 reservas/mes",
+          "POS · CRM",
+          "Notificaciones por email"
         ]
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mes",
+        "price": "R$ 99/mes",
         "features": [
           "5 empleados",
-          "Clientes ilimitados",
-          "Reservas ilimitadas"
+          "20 servicios",
+          "200 reservas/mes",
+          "Notificaciones por WhatsApp"
         ]
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mes",
+        "price": "R$ 199/mes",
         "features": [
           "15 empleados",
-          "Clientes ilimitados",
-          "Analítica",
-          "Programa de fidelidad",
-          "Dominio personalizado"
+          "50 servicios",
+          "1.000 reservas/mes",
+          "Señalización digital",
+          "Gestión de inventario"
         ]
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mes",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mes",
         "features": [
           "Empleados ilimitados",
-          "Múltiples sucursales",
-          "Marca blanca",
-          "Acceso a API"
+          "Servicios ilimitados",
+          "Reservas ilimitadas",
+          "Señalización, WhatsApp e inventario"
         ]
       }
     }
@@ -1159,7 +1160,7 @@
   "analytics": {
     "title": "Analítica",
     "proFeatureTitle": "Analítica — función Pro",
-    "proFeatureDesc": "Seguimiento de ingresos, servicios más vendidos y crecimiento de clientes. Disponible en planes Pro y Agency.",
+    "proFeatureDesc": "Seguimiento de ingresos, servicios más vendidos y crecimiento de clientes. Disponible en planes Pro y Business.",
     "upgradeButton": "Mejorar a Pro →",
     "seePlansButton": "Ver todas las funciones →",
     "periods": {

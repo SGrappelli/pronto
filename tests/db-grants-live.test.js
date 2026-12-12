@@ -37,6 +37,7 @@ const TABLES = {
   inventory_items:     ['', 'SIUD', 'SIUD'],
   inventory_movements: ['', 'SI', 'SIUD'],
   notification_log:    ['', '', 'SIUD'],
+  plans:               ['S', 'S', 'S'],
   schema_migrations:   ['', '', ''],
   services:            ['', 'SIUD', 'SIUD'],
   transactions:        ['', 'SIU', 'SIUD'],
