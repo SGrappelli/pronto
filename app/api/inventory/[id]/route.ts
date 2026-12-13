@@ -17,7 +17,7 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
     low_stock_threshold: Number(body.low_stock_threshold) || 5,
     cost_price: body.cost_price ? Number(body.cost_price) : null,
     sell_price: body.sell_price ? Number(body.sell_price) : null,
-  }).eq('id', params.id).select().single()
+  }).eq('id', params.id).select().maybeSingle()
 
   if (error) {
     if (error.code === '23505') {
@@ -28,6 +28,8 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
     }
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
+
+  if (!data) return NextResponse.json({ error: 'not_found' }, { status: 404 })
 
   return NextResponse.json(data)
 }

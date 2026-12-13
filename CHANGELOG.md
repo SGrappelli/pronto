@@ -13,6 +13,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `MAILKUBE_API_KEY` and `MAILKUBE_FROM_EMAIL` (an address on the API key's domain) in `.env`. SMTP
   still takes priority when `SMTP_HOST` is set; Mailkube takes priority over Resend, so the
   `RESEND_API_KEY` placeholder from `.env.example` can stay.
+- **Local SMTP test harness** (dev only): `npm run smtp:capture` starts a throwaway SMTP server that
+  records every message it receives into `scripts/smtp-inbox.json`, and `npm run smtp:test` sends a
+  test email through the real mailer stack to it. Point `SMTP_HOST=127.0.0.1` and `SMTP_PORT` at the
+  capture server to verify your SMTP configuration without sending real mail. Mailer behavior is also
+  covered by unit tests (`tests/unit/mailer*.spec.ts`).
+
+### Fixed
+
+- **PATCH `/api/appointments/[id]` and PATCH `/api/inventory/[id]` returned a 500 error when the id
+  did not exist** (or belonged to another business). They now return a proper 404 `not_found`.
 
 ### Changed
 

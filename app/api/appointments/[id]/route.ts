@@ -31,9 +31,10 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
     .eq('id', params.id)
     .eq('business_id', business.id)
     .select('id, employees(id, name)')
-    .single()
+    .maybeSingle()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (!data) return NextResponse.json({ error: 'not found' }, { status: 404 })
 
   return NextResponse.json(data)
 }

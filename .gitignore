@@ -56,3 +56,7 @@ unpacked_docx/
 
 # claude code session files
 .claude/
+
+# local SMTP capture inbox (dev artifacts from scripts/smtp-capture.mjs)
+scripts/smtp-inbox.json
+/scripts/smtp-inbox/
