@@ -272,9 +272,12 @@
     "paymentMethods": {
       "cash": "efectivo",
       "card": "tarjeta",
+      "pix": "Pix",
       "transfer": "transferencia"
     },
     "totalLabel": "Total",
+    "pixKeyLabel": "Clave Pix",
+    "pixCopy": "Copiar",
     "processing": "Procesando…",
     "chargeButton": "Cobrar",
     "servicesTab": "Servicios",
@@ -789,12 +792,52 @@
     "clients": "Clientes",
     "inventory": "Inventario",
     "booking": "Reservas",
+    "timeOff": "Faltas",
+    "occupancy": "Ocupación",
+    "commissions": "Comisiones",
+    "revenue": "Ingresos",
     "analytics": "Analítica",
     "settings": "Configuración",
     "signOut": "Cerrar sesión",
     "shareFeedback": "Compartir opinión",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
+  },
+  "commissions": {
+    "title": "Comisiones",
+    "rates": {
+      "addRate": "Nueva tasa de comisión",
+      "employee": "Empleado",
+      "service": "Servicio",
+      "ratePct": "Tasa (%)",
+      "add": "Añadir",
+      "status": "Estado",
+      "actions": "Acciones",
+      "empty": "No hay tasas configuradas. Añade la primera arriba.",
+      "active": "Activa",
+      "inactive": "Inactiva",
+      "delete": "Eliminar tasa",
+      "allEmployees": "Todos los empleados",
+      "allServices": "Todos los servicios",
+      "invalidRate": "Introduce una tasa entre 0 y 100."
+    },
+    "report": {
+      "totalTx": "Transacciones",
+      "totalCommission": "Comisiones",
+      "employee": "Empleado",
+      "transactions": "Transacciones",
+      "baseAmount": "Importe base",
+      "commission": "Comisión",
+      "paid": "Pagado",
+      "pending": "Pendiente",
+      "empty": "Sin comisiones este mes.",
+      "date": "Fecha",
+      "source": "Origen",
+      "status": "Estado",
+      "statusPending": "Pendiente",
+      "statusPaid": "Pagado",
+      "statusCancelled": "Cancelado"
+    }
   },
   "publicBooking": {
     "bookAnAppointment": "Reservar una cita",
@@ -1007,6 +1050,7 @@
     "paymentMethods": {
       "card": "Tarjeta",
       "cash": "Efectivo",
+      "pix": "Pix",
       "transfer": "Transferencia",
       "online": "Online"
     },
@@ -1218,5 +1262,72 @@
     },
     "submitButton": "Agregar producto",
     "cancelButton": "Cancelar"
+  },
+  "timeOff": {
+    "title": "Faltas",
+    "tabs": {
+      "list": "Todas",
+      "upcoming": "Próximas"
+    },
+    "types": {
+      "vacation": "Vacaciones",
+      "sick": "Enfermedad",
+      "personal": "Personal",
+      "unpaid": "Sin pago",
+      "other": "Otro"
+    },
+    "add": "Nueva ausencia",
+    "employee": "Empleado",
+    "selectEmployee": "Seleccione un empleado",
+    "type": "Tipo",
+    "startDate": "Fecha inicial",
+    "endDate": "Fecha final",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Opcional",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "period": "Período",
+    "status": "Estado",
+    "actions": "Acciones",
+    "confirmed": "Confirmada",
+    "pending": "Pendiente",
+    "empty": "No hay ausencias registradas."
+  },
+  "revenue": {
+    "title": "Ingresos",
+    "tabs": {
+      "monthly": "Mensual",
+      "byService": "Por servicio",
+      "byEmployee": "Por empleado"
+    },
+    "period": "Período",
+    "exportCSV": "Exportar CSV",
+    "transactions": "Transacciones",
+    "gross": "Bruto",
+    "discounts": "Descuentos",
+    "net": "Neto",
+    "avgTicket": "Ticket medio",
+    "clients": "Clientes",
+    "empty": "Sin datos en el período.",
+    "service": "Servicio",
+    "timesSold": "Ventas",
+    "revenue": "Ingresos",
+    "employee": "Empleado"
+  },
+  "occupancy": {
+    "title": "Ocupación",
+    "tabs": {
+      "today": "Hoy",
+      "week": "Semana"
+    },
+    "activeEmployees": "Empleados activos",
+    "appointments": "Citas",
+    "onTimeOff": "En descanso",
+    "employee": "Empleado",
+    "role": "Rol",
+    "status": "Estado",
+    "occupancy": "Ocupación",
+    "empty": "No hay empleados activos.",
+    "available": "Disponible"
   }
 }

@@ -34,7 +34,9 @@ interface Service { id: string; name: string; price: number; duration_min: numbe
 interface Employee { id: string; name: string }
 interface Client { id: string; name: string; phone: string | null }
 interface CartItem { service: Service; qty: number }
-type PaymentMethod = 'cash' | 'card' | 'transfer'
+type PaymentMethod = 'cash' | 'card' | 'transfer' | 'pix'
+
+const PIX_KEY = 'powerbytebrasilia@hotmail.com'
 
 interface BookingContext {
   bookingId: string
@@ -330,6 +332,20 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
                 </p>
               )}
               <p className="text-2xl font-bold text-gray-900 mb-6">{formatCurrency(successAmount, currency)}</p>
+              {paymentMethod === 'pix' && (
+                <div className="mb-4 text-left">
+                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">{t('pixKeyLabel')}</p>
+                  <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                    <span className="text-sm font-mono text-emerald-900 break-all">{PIX_KEY}</span>
+                    <button
+                      onClick={() => navigator.clipboard?.writeText(PIX_KEY)}
+                      className="ml-auto shrink-0 text-xs font-medium text-emerald-700 hover:text-emerald-900 underline"
+                    >
+                      {t('pixCopy')}
+                    </button>
+                  </div>
+                </div>
+              )}
               <Button onClick={() => { setSuccess(false); setShowSaveModal(false) }} className="w-full">{t('success.newSale')}</Button>
             </CardContent>
           </Card>
@@ -577,8 +593,8 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
           </div>
 
           <div className="p-4 border-t border-gray-100 space-y-3">
-            <div className="grid grid-cols-3 gap-1">
-              {(['cash', 'card', 'transfer'] as PaymentMethod[]).map((m) => (
+            <div className="grid grid-cols-4 gap-1">
+              {(['cash', 'card', 'pix', 'transfer'] as PaymentMethod[]).map((m) => (
                 <button
                   key={m}
                   onClick={() => setPaymentMethod(m)}

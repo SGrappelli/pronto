@@ -7,6 +7,32 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Commissions module** (`/commissions`, migration `039_commissions.sql`): configurable commission
+  rates per employee and/or per service with a business-wide default (specificity order:
+  employee+service > employee > service > default). Commissions are calculated automatically by a
+  database trigger when a transaction is completed, with manual entries also supported, plus a
+  monthly per-employee report (`commission_report`).
+- **Time-off module** (`/time-off`, migration `040_time_off.sql`): schedule employee absences
+  (vacation, sick, personal, unpaid, other) with overlap prevention per employee, and
+  monthly/upcoming absence views (`v_time_off_monthly`, `v_time_off_upcoming`).
+- **Revenue report** (`/revenue`, migration `041_revenue_report.sql`): period-based revenue views —
+  monthly, daily, by service and by employee — ready for CSV export.
+- **Occupancy dashboard** (`/occupancy`): employee utilization over a chosen period, combining
+  appointments, confirmed time-off and business hours.
+- **PIX as a payment method in the POS terminal**, with the PIX key shown on the payment success
+  screen.
+- **Portuguese batch launchers** for the self-hosted setup: `INSTALAR.bat`, `ABRIR.bat`,
+  `ATUALIZAR.bat` and `DESLIGAR.bat`.
+- Sidebar navigation entries (and translations) for the four new modules.
+
+### Changed
+
+- Translations for the new modules expanded in `messages/pt.json`, `en.json`, `es.json` and
+  `it.json`; regenerated `lib/supabase/database.types.ts` with the new tables, views and functions.
+- `npm test` now uses an explicit glob (`node --test "tests/**/*.test.js"`).
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

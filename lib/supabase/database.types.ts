@@ -121,7 +121,85 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"employees": {
+                },
+                 "commission_rates": {
+                   Row: {
+                     "business_id": string,"created_at": string,"employee_id": string | null,"id": string,"is_active": boolean,"rate_pct": number,"service_id": string | null
+                   }
+                   ComputedFields: never
+                   Insert: {
+                     "business_id": string,"created_at"?: string,"employee_id"?: string | null,"id"?: string,"is_active"?: boolean,"rate_pct"?: number,"service_id"?: string | null
+                   }
+                   Update: {
+                     "business_id"?: string,"created_at"?: string,"employee_id"?: string | null,"id"?: string,"is_active"?: boolean,"rate_pct"?: number,"service_id"?: string | null
+                   }
+                   Relationships: [
+                     {
+       foreignKeyName: "commission_rates_business_id_fkey"
+       columns: ["business_id"]
+ isOneToOne: false
+       referencedRelation: "businesses"
+       referencedColumns: ["id"]
+     },
+                     {
+       foreignKeyName: "commission_rates_employee_id_fkey"
+       columns: ["employee_id"]
+ isOneToOne: false
+       referencedRelation: "employees"
+       referencedColumns: ["id"]
+     },
+                     {
+       foreignKeyName: "commission_rates_service_id_fkey"
+       columns: ["service_id"]
+ isOneToOne: false
+       referencedRelation: "services"
+       referencedColumns: ["id"]
+     }
+                   ]
+                 },
+                 "commissions": {
+                   Row: {
+                     "base_amount": number,"business_id": string,"commission_value": number,"created_at": string,"employee_id": string,"id": string,"notes": string | null,"period": string,"rate_pct": number,"service_id": string | null,"source": string,"status": string,"transaction_id": string | null,"updated_at": string
+                   }
+                   ComputedFields: never
+                   Insert: {
+                     "base_amount"?: number,"business_id": string,"commission_value"?: number,"created_at"?: string,"employee_id": string,"id"?: string,"notes"?: string | null,"period"?: string,"rate_pct"?: number,"service_id"?: string | null,"source"?: string,"status"?: string,"transaction_id"?: string | null,"updated_at"?: string
+                   }
+                   Update: {
+                     "base_amount"?: number,"business_id"?: string,"commission_value"?: number,"created_at"?: string,"employee_id"?: string,"id"?: string,"notes"?: string | null,"period"?: string,"rate_pct"?: number,"service_id"?: string | null,"source"?: string,"status"?: string,"transaction_id"?: string | null,"updated_at"?: string
+                   }
+                   Relationships: [
+                     {
+       foreignKeyName: "commissions_business_id_fkey"
+       columns: ["business_id"]
+ isOneToOne: false
+       referencedRelation: "businesses"
+       referencedColumns: ["id"]
+     },
+                     {
+       foreignKeyName: "commissions_employee_id_fkey"
+       columns: ["employee_id"]
+ isOneToOne: false
+       referencedRelation: "employees"
+       referencedColumns: ["id"]
+     },
+                     {
+       foreignKeyName: "commissions_service_id_fkey"
+       columns: ["service_id"]
+ isOneToOne: false
+       referencedRelation: "services"
+       referencedColumns: ["id"]
+     },
+                     {
+       foreignKeyName: "commissions_transaction_id_fkey"
+       columns: ["transaction_id"]
+ isOneToOne: false
+       referencedRelation: "transactions"
+       referencedColumns: ["id"]
+     }
+                   ]
+                 },
+                 "employees": {
                   Row: {
                     "avatar_url": string | null,"business_id": string,"created_at": string,"email": string | null,"id": string,"is_active": boolean,"name": string,"phone": string | null,"role": string,"user_id": string | null
                   }
@@ -293,10 +371,88 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"time_off": {
+                  Row: {
+                    "business_id": string,"created_at": string,"employee_id": string,"end_date": string,"id": string,"is_confirmed": boolean,"reason": string | null,"start_date": string,"type": "other" | "vacation" | "sick" | "personal" | "unpaid","updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"employee_id": string,"end_date": string,"id"?: string,"is_confirmed"?: boolean,"reason"?: string | null,"start_date": string,"type"?: "other" | "vacation" | "sick" | "personal" | "unpaid","updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"employee_id"?: string,"end_date"?: string,"id"?: string,"is_confirmed"?: boolean,"reason"?: string | null,"start_date"?: string,"type"?: "other" | "vacation" | "sick" | "personal" | "unpaid","updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "time_off_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "time_off_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "employees"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "v_revenue_monthly": {
+                  Row: {
+                    "avg_ticket": number,"business_id": string,"gross_revenue": number,"net_revenue": number,"period": string,"total_discounts": number,"total_transactions": number,"unique_clients": number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "v_revenue_monthly_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_revenue_daily": {
+                  Row: {
+                    "avg_ticket": number,"business_id": string,"day": string,"discounts": number,"gross_revenue": number,"net_revenue": number,"transactions": number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "v_revenue_daily_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_revenue_by_service": {
+                  Row: {
+                    "business_id": string,"period": string,"revenue": number,"service_id": string | null,"service_name": string | null,"times_sold": number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "v_revenue_by_service_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_revenue_by_employee": {
+                  Row: {
+                    "business_id": string,"employee_id": string | null,"employee_name": string | null,"period": string,"revenue": number,"transactions": number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "v_revenue_by_employee_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "get_booked_slots":

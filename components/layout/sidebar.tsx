@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, ShoppingCart, Users, Package, CalendarDays, Settings, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, ShoppingCart, Users, Package, CalendarDays, CalendarOff, Gauge, HandCoins, TrendingUp, Settings, LogOut, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -27,6 +27,10 @@ export function Sidebar({ businessName }: SidebarProps) {
     { href: '/crm', label: t('clients'), icon: Users },
     { href: '/inventory', label: t('inventory'), icon: Package },
     { href: '/booking', label: t('booking'), icon: CalendarDays },
+    { href: '/time-off', label: t('timeOff'), icon: CalendarOff },
+    { href: '/occupancy', label: t('occupancy'), icon: Gauge },
+    { href: '/commissions', label: t('commissions'), icon: HandCoins },
+    { href: '/revenue', label: t('revenue'), icon: TrendingUp },
   ]
 
   async function handleLogout() {

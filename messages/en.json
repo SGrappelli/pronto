@@ -272,8 +272,11 @@
     "paymentMethods": {
       "cash": "cash",
       "card": "card",
+      "pix": "Pix",
       "transfer": "transfer"
     },
+    "pixKeyLabel": "Pix key",
+    "pixCopy": "Copy",
     "totalLabel": "Total",
     "processing": "Processing…",
     "chargeButton": "Charge",
@@ -789,12 +792,52 @@
     "clients": "Clients",
     "inventory": "Inventory",
     "booking": "Booking",
+    "timeOff": "Time off",
+    "occupancy": "Occupancy",
+    "commissions": "Commissions",
+    "revenue": "Revenue",
     "analytics": "Analytics",
     "settings": "Settings",
     "signOut": "Sign out",
     "shareFeedback": "Share feedback",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
+  },
+  "commissions": {
+    "title": "Commissions",
+    "rates": {
+      "addRate": "New commission rate",
+      "employee": "Employee",
+      "service": "Service",
+      "ratePct": "Rate (%)",
+      "add": "Add",
+      "status": "Status",
+      "actions": "Actions",
+      "empty": "No rates configured. Add the first one above.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "delete": "Delete rate",
+      "allEmployees": "All employees",
+      "allServices": "All services",
+      "invalidRate": "Enter a rate between 0 and 100."
+    },
+    "report": {
+      "totalTx": "Transactions",
+      "totalCommission": "Commissions",
+      "employee": "Employee",
+      "transactions": "Transactions",
+      "baseAmount": "Base amount",
+      "commission": "Commission",
+      "paid": "Paid",
+      "pending": "Pending",
+      "empty": "No commissions this month.",
+      "date": "Date",
+      "source": "Source",
+      "status": "Status",
+      "statusPending": "Pending",
+      "statusPaid": "Paid",
+      "statusCancelled": "Cancelled"
+    }
   },
   "publicBooking": {
     "bookAnAppointment": "Book an appointment",
@@ -1007,6 +1050,7 @@
     "paymentMethods": {
       "card": "Card",
       "cash": "Cash",
+      "pix": "Pix",
       "transfer": "Transfer",
       "online": "Online"
     },
@@ -1218,5 +1262,72 @@
     },
     "submitButton": "Add item",
     "cancelButton": "Cancel"
+  },
+  "timeOff": {
+    "title": "Time Off",
+    "tabs": {
+      "list": "All",
+      "upcoming": "Upcoming"
+    },
+    "types": {
+      "vacation": "Vacation",
+      "sick": "Sick",
+      "personal": "Personal",
+      "unpaid": "Unpaid",
+      "other": "Other"
+    },
+    "add": "New absence",
+    "employee": "Employee",
+    "selectEmployee": "Select an employee",
+    "type": "Type",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "reason": "Reason",
+    "reasonPlaceholder": "Optional",
+    "cancel": "Cancel",
+    "save": "Save",
+    "period": "Period",
+    "status": "Status",
+    "actions": "Actions",
+    "confirmed": "Confirmed",
+    "pending": "Pending",
+    "empty": "No absences recorded."
+  },
+  "revenue": {
+    "title": "Revenue",
+    "tabs": {
+      "monthly": "Monthly",
+      "byService": "By service",
+      "byEmployee": "By employee"
+    },
+    "period": "Period",
+    "exportCSV": "Export CSV",
+    "transactions": "Transactions",
+    "gross": "Gross",
+    "discounts": "Discounts",
+    "net": "Net",
+    "avgTicket": "Avg. ticket",
+    "clients": "Clients",
+    "empty": "No data for this period.",
+    "service": "Service",
+    "timesSold": "Times sold",
+    "revenue": "Revenue",
+    "employee": "Employee"
+  },
+  "occupancy": {
+    "title": "Occupancy",
+    "tabs": {
+      "today": "Today",
+      "week": "Week"
+    },
+    "activeEmployees": "Active employees",
+    "appointments": "Appointments",
+    "onTimeOff": "On time off",
+    "employee": "Employee",
+    "role": "Role",
+    "status": "Status",
+    "occupancy": "Occupancy",
+    "empty": "No active employees.",
+    "available": "Available"
   }
 }
