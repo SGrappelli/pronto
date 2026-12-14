@@ -64,10 +64,10 @@ const softwareAppJsonLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Linux, Windows, macOS',
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Starter', price: '19', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro', price: '39', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Agency', price: '79', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Starter', price: '99', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Pro', price: '199', priceCurrency: 'BRL' },
+    { '@type': 'Offer', name: 'Business', price: '349', priceCurrency: 'BRL' },
   ],
   isAccessibleForFree: true,
   license: 'https://opensource.org/licenses/MIT',
@@ -82,7 +82,7 @@ const faqJsonLd = {
       name: 'Is Pronto really free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. The self-hosted version is free forever under MIT license with no limits. The cloud version has a free tier and paid plans from $19/month.',
+        text: 'Yes. The self-hosted version is free forever under MIT license with no limits. The cloud version has a free tier and paid plans from R$ 99/month.',
       },
     },
     {
@@ -459,11 +459,11 @@ export default function RootPage() {
             <div className={styles.plans}>
               <div className={styles.plan}>
                 <div className={styles.planName}>Free</div>
-                <div className={styles.planPrice}>$0</div>
+                <div className={styles.planPrice}>R$ 0</div>
                 <span className={styles.planTrialFree}>Free forever</span>
-                <div className={styles.planLimit}>1 employee · 100 clients</div>
+                <div className={styles.planLimit}>1 employee · 3 services · 20 bookings/mo</div>
                 <ul className={styles.planFeats}>
-                  <li>POS + CRM + Inventory</li>
+                  <li>POS + CRM</li>
                   <li>Email notifications</li>
                   <li>Online booking page</li>
                 </ul>
@@ -471,10 +471,10 @@ export default function RootPage() {
               <div className={styles.plan}>
                 <div className={styles.planName}>Starter</div>
                 <div className={styles.planPrice}>
-                  $19<span>/mo</span>
+                  R$ 99<span>/mo</span>
                 </div>
                 <div className={styles.planTrial}>14-day free trial</div>
-                <div className={styles.planLimit}>3 employees · 1 000 clients</div>
+                <div className={styles.planLimit}>5 employees · 20 services · 200 bookings/mo</div>
                 <ul className={styles.planFeats}>
                   <li>+ Telegram &amp; WhatsApp</li>
                   <li>+ Online booking</li>
@@ -484,34 +484,26 @@ export default function RootPage() {
                 <div className={styles.planPopular}>Most popular</div>
                 <div className={styles.planName}>Pro</div>
                 <div className={styles.planPrice}>
-                  $39<span>/mo</span>
+                  R$ 199<span>/mo</span>
                 </div>
                 <div className={styles.planTrial}>14-day free trial</div>
-                <div className={styles.planLimit}>15 employees · unlimited</div>
+                <div className={styles.planLimit}>15 employees · 50 services · 1,000 bookings/mo</div>
                 <ul className={styles.planFeats}>
                   <li>+ Viber notifications</li>
-                  <li>
-                    + Analytics <span className={styles.badgeSoon}>Coming soon</span>
-                  </li>
-                  <li>+ Custom domain</li>
-                  <li>
-                    + Loyalty program <span className={styles.badgeSoon}>Coming soon</span>
-                  </li>
+                  <li>+ Digital signage</li>
+                  <li>+ Stock management</li>
                 </ul>
               </div>
               <div className={styles.plan}>
-                <div className={styles.planName}>Agency</div>
+                <div className={styles.planName}>Business</div>
                 <div className={styles.planPrice}>
-                  $79<span>/mo</span>
+                  R$ 349<span>/mo</span>
                 </div>
                 <div className={styles.planTrial}>14-day free trial</div>
-                <div className={styles.planLimit}>Multiple locations</div>
+                <div className={styles.planLimit}>Unlimited employees · services · bookings</div>
                 <ul className={styles.planFeats}>
-                  <li>+ White-label</li>
-                  <li>
-                    + API access <span className={styles.badgeSoon}>Coming soon</span>
-                  </li>
-                  <li>+ Priority support</li>
+                  <li>Everything in Pro</li>
+                  <li>+ Digital signage, WhatsApp &amp; stock</li>
                 </ul>
               </div>
             </div>
@@ -527,7 +519,7 @@ export default function RootPage() {
             <div className={styles.faqQ}>Is Pronto really free?</div>
             <div className={styles.faqA}>
               Yes. The self-hosted version is free forever under MIT license — no limits on clients,
-              staff, or features. The cloud version has a free tier and paid plans from $19/month
+              staff, or features. The cloud version has a free tier and paid plans from R$ 99/month
               with a 14-day free trial.
             </div>
           </div>

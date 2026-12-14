@@ -37,26 +37,26 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
-        "limit": "1 employee · 100 clients",
+        "price": "R$ 0",
+        "limit": "1 employee · 3 services · 20 bookings/mo",
         "cta": "Get started"
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mo",
-        "limit": "3 employees · 1 000 clients",
+        "price": "R$ 99/mo",
+        "limit": "5 employees · 20 services · 200 bookings/mo",
         "cta": "Get started"
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mo",
-        "limit": "15 employees · unlimited",
+        "price": "R$ 199/mo",
+        "limit": "15 employees · 50 services · 1,000 bookings/mo",
         "cta": "Get started"
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mo",
-        "limit": "Multi-location · white-label",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mo",
+        "limit": "Unlimited employees · services · bookings",
         "cta": "Contact us"
       }
     }
@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Set up notifications",
       "subheading": "Email is ready out of the box. Optionally connect Telegram, Viber, or WhatsApp later in Settings → Notifications.",
-      "emailChannel": "Email (Resend / SMTP)",
+      "emailChannel": "Email (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Booking confirmations & reminders",
       "emailChannelStatus": "Auto-enabled",
       "messengerChannel": "Telegram · Viber · WhatsApp",
@@ -272,8 +272,11 @@
     "paymentMethods": {
       "cash": "cash",
       "card": "card",
+      "pix": "Pix",
       "transfer": "transfer"
     },
+    "pixKeyLabel": "Pix key",
+    "pixCopy": "Copy",
     "totalLabel": "Total",
     "processing": "Processing…",
     "chargeButton": "Charge",
@@ -789,12 +792,52 @@
     "clients": "Clients",
     "inventory": "Inventory",
     "booking": "Booking",
+    "timeOff": "Time off",
+    "occupancy": "Occupancy",
+    "commissions": "Commissions",
+    "revenue": "Revenue",
     "analytics": "Analytics",
     "settings": "Settings",
     "signOut": "Sign out",
     "shareFeedback": "Share feedback",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
+  },
+  "commissions": {
+    "title": "Commissions",
+    "rates": {
+      "addRate": "New commission rate",
+      "employee": "Employee",
+      "service": "Service",
+      "ratePct": "Rate (%)",
+      "add": "Add",
+      "status": "Status",
+      "actions": "Actions",
+      "empty": "No rates configured. Add the first one above.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "delete": "Delete rate",
+      "allEmployees": "All employees",
+      "allServices": "All services",
+      "invalidRate": "Enter a rate between 0 and 100."
+    },
+    "report": {
+      "totalTx": "Transactions",
+      "totalCommission": "Commissions",
+      "employee": "Employee",
+      "transactions": "Transactions",
+      "baseAmount": "Base amount",
+      "commission": "Commission",
+      "paid": "Paid",
+      "pending": "Pending",
+      "empty": "No commissions this month.",
+      "date": "Date",
+      "source": "Source",
+      "status": "Status",
+      "statusPending": "Pending",
+      "statusPaid": "Paid",
+      "statusCancelled": "Cancelled"
+    }
   },
   "publicBooking": {
     "bookAnAppointment": "Book an appointment",
@@ -1007,6 +1050,7 @@
     "paymentMethods": {
       "card": "Card",
       "cash": "Cash",
+      "pix": "Pix",
       "transfer": "Transfer",
       "online": "Online"
     },
@@ -1094,43 +1138,44 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
+        "price": "R$ 0",
         "features": [
           "1 employee",
-          "100 clients",
-          "50 bookings/month",
-          "POS · CRM · Inventory",
-          "All notifications"
+          "3 services",
+          "20 bookings/month",
+          "POS · CRM",
+          "Email notifications"
         ]
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mo",
+        "price": "R$ 99/mo",
         "features": [
           "5 employees",
-          "Unlimited clients",
-          "Unlimited bookings"
+          "20 services",
+          "200 bookings/month",
+          "WhatsApp notifications"
         ]
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mo",
+        "price": "R$ 199/mo",
         "features": [
           "15 employees",
-          "Unlimited clients",
-          "Analytics",
-          "Loyalty program",
-          "Custom domain"
+          "50 services",
+          "1,000 bookings/month",
+          "Digital signage",
+          "Stock management"
         ]
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mo",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mo",
         "features": [
           "Unlimited employees",
-          "Multiple locations",
-          "White-label",
-          "API access"
+          "Unlimited services",
+          "Unlimited bookings",
+          "Digital signage, WhatsApp & stock"
         ]
       }
     }
@@ -1159,7 +1204,7 @@
   "analytics": {
     "title": "Analytics",
     "proFeatureTitle": "Analytics — Pro feature",
-    "proFeatureDesc": "Track revenue, top services, and client growth. Available on Pro and Agency plans.",
+    "proFeatureDesc": "Track revenue, top services, and client growth. Available on Pro and Business plans.",
     "upgradeButton": "Upgrade to Pro →",
     "seePlansButton": "See all plan features →",
     "periods": {
@@ -1217,5 +1262,72 @@
     },
     "submitButton": "Add item",
     "cancelButton": "Cancel"
+  },
+  "timeOff": {
+    "title": "Time Off",
+    "tabs": {
+      "list": "All",
+      "upcoming": "Upcoming"
+    },
+    "types": {
+      "vacation": "Vacation",
+      "sick": "Sick",
+      "personal": "Personal",
+      "unpaid": "Unpaid",
+      "other": "Other"
+    },
+    "add": "New absence",
+    "employee": "Employee",
+    "selectEmployee": "Select an employee",
+    "type": "Type",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "reason": "Reason",
+    "reasonPlaceholder": "Optional",
+    "cancel": "Cancel",
+    "save": "Save",
+    "period": "Period",
+    "status": "Status",
+    "actions": "Actions",
+    "confirmed": "Confirmed",
+    "pending": "Pending",
+    "empty": "No absences recorded."
+  },
+  "revenue": {
+    "title": "Revenue",
+    "tabs": {
+      "monthly": "Monthly",
+      "byService": "By service",
+      "byEmployee": "By employee"
+    },
+    "period": "Period",
+    "exportCSV": "Export CSV",
+    "transactions": "Transactions",
+    "gross": "Gross",
+    "discounts": "Discounts",
+    "net": "Net",
+    "avgTicket": "Avg. ticket",
+    "clients": "Clients",
+    "empty": "No data for this period.",
+    "service": "Service",
+    "timesSold": "Times sold",
+    "revenue": "Revenue",
+    "employee": "Employee"
+  },
+  "occupancy": {
+    "title": "Occupancy",
+    "tabs": {
+      "today": "Today",
+      "week": "Week"
+    },
+    "activeEmployees": "Active employees",
+    "appointments": "Appointments",
+    "onTimeOff": "On time off",
+    "employee": "Employee",
+    "role": "Role",
+    "status": "Status",
+    "occupancy": "Occupancy",
+    "empty": "No active employees.",
+    "available": "Available"
   }
 }

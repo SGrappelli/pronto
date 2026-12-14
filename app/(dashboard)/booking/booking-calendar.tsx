@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useRef, useSyncExternalStore } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { checkBookingLimit } from '@/lib/plan-limits'
 import { formatInBusinessTimezone, uses12HourClock } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
@@ -152,13 +153,24 @@ function getMonday(date: Date) {
   return d
 }
 
+// Browser-only values read via useSyncExternalStore to avoid setState-in-effect
+// while keeping SSR output deterministic.
+const emptySubscribe = () => () => {}
+
+function useWindowOrigin() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => ''
+  )
+}
+
 export function BookingCalendar({ businessId, slug, timezone, appointments: initial, employees, services, clients: initialClients, businessHours }: Props) {
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('booking')
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()))
-  const [origin, setOrigin] = useState('')
-  useEffect(() => { setOrigin(window.location.origin) }, [])
+  const origin = useWindowOrigin()
   const bookingUrl = useMemo(() => {
     if (process.env.NEXT_PUBLIC_DEPLOYMENT_MODE === 'saas') {
       const baseDomain = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://trypronto.app')
@@ -356,6 +368,33 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
     const startsAt = wallclockToUtc(fYear, fMonth, fDay, fHour, fMin, timezone)
     setSaving(true)
     setFormError(null)
+
+    // Plan quota check (fail-closed: if the count can't be read, block creation)
+    try {
+      const { data: biz } = await supabase
+        .from('businesses')
+        .select('plan, plan_id, plan_expires_at, subscription_status, trial_ends_at, current_period_end, grace_period_ends_at')
+        .eq('id', businessId)
+        .maybeSingle()
+      const check = await checkBookingLimit(supabase, businessId, biz?.plan_id ?? biz?.plan ?? 'free', {
+        plan_id: biz?.plan_id,
+        subscription_status: biz?.subscription_status,
+        trial_ends_at: biz?.trial_ends_at,
+        current_period_end: biz?.current_period_end,
+        grace_period_ends_at: biz?.grace_period_ends_at,
+        plan_expires_at: biz?.plan_expires_at,
+      })
+      if (!check.allowed) {
+        setSaving(false)
+        setFormError(`Your ${check.plan} plan includes up to ${check.limit} bookings per month (you have ${check.current}). Upgrade in Settings to add more.`)
+        return
+      }
+    } catch (err) {
+      setSaving(false)
+      setFormError('Could not verify your plan limits. Please try again.')
+      return
+    }
+
     const service = services.find((s) => s.id === form.service_id)!
     const endsAt = new Date(startsAt.getTime() + service.duration_min * 60000)
 

@@ -37,26 +37,26 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
-        "limit": "1 dipendente · 100 clienti",
+        "price": "R$ 0",
+        "limit": "1 dipendente · 3 servizi · 20 prenotazioni/mese",
         "cta": "Inizia ora"
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mese",
-        "limit": "3 dipendenti · 1.000 clienti",
+        "price": "R$ 99/mese",
+        "limit": "5 dipendenti · 20 servizi · 200 prenotazioni/mese",
         "cta": "Inizia ora"
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mese",
-        "limit": "15 dipendenti · illimitati",
+        "price": "R$ 199/mese",
+        "limit": "15 dipendenti · 50 servizi · 1.000 prenotazioni/mese",
         "cta": "Inizia ora"
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mese",
-        "limit": "Multi-sede · white-label",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mese",
+        "limit": "Dipendenti, servizi e prenotazioni illimitati",
         "cta": "Contattaci"
       }
     }
@@ -192,7 +192,7 @@
     "step2": {
       "heading": "Configura le notifiche",
       "subheading": "L'email è già pronta all'uso. Facoltativamente potrai collegare Telegram, Viber o WhatsApp in seguito in Impostazioni → Notifiche.",
-      "emailChannel": "Email (Resend / SMTP)",
+      "emailChannel": "Email (Resend / SMTP / Mailkube)",
       "emailChannelSub": "Conferme di prenotazione e promemoria",
       "emailChannelStatus": "Abilitato automaticamente",
       "messengerChannel": "Telegram · Viber · WhatsApp",
@@ -272,8 +272,11 @@
     "paymentMethods": {
       "cash": "contanti",
       "card": "carta",
+      "pix": "Pix",
       "transfer": "bonifico"
     },
+    "pixKeyLabel": "Chiave Pix",
+    "pixCopy": "Copia",
     "totalLabel": "Totale",
     "processing": "Elaborazione in corso…",
     "chargeButton": "Incolassa",
@@ -600,7 +603,7 @@
     },
     "services": {
       "empty": "Ancora nessun servizio",
-          "table": {
+      "table": {
         "name": "Nome",
         "category": "Categoria",
         "price": "Prezzo",
@@ -788,12 +791,52 @@
     "clients": "Clienti",
     "inventory": "Inventario",
     "booking": "Prenotazioni",
+    "timeOff": "Assenze",
+    "occupancy": "Occupazione",
+    "commissions": "Commissioni",
+    "revenue": "Ricavi",
     "analytics": "Analisi",
     "settings": "Impostazioni",
     "signOut": "Disconnetti",
     "shareFeedback": "Invia feedback",
     "openMenu": "Apri menu",
     "closeMenu": "Chiudi menu"
+  },
+  "commissions": {
+    "title": "Commissioni",
+    "rates": {
+      "addRate": "Nuova percentuale commissione",
+      "employee": "Dipendente",
+      "service": "Servizio",
+      "ratePct": "Percentuale (%)",
+      "add": "Aggiungi",
+      "status": "Stato",
+      "actions": "Azioni",
+      "empty": "Nessuna percentuale configurata. Aggiungi la prima qui sopra.",
+      "active": "Attiva",
+      "inactive": "Inattiva",
+      "delete": "Elimina percentuale",
+      "allEmployees": "Tutti i dipendenti",
+      "allServices": "Tutti i servizi",
+      "invalidRate": "Inserisci una percentuale tra 0 e 100."
+    },
+    "report": {
+      "totalTx": "Transazioni",
+      "totalCommission": "Commissioni",
+      "employee": "Dipendente",
+      "transactions": "Transazioni",
+      "baseAmount": "Importo base",
+      "commission": "Commissione",
+      "paid": "Pagato",
+      "pending": "In sospeso",
+      "empty": "Nessuna commissione questo mese.",
+      "date": "Data",
+      "source": "Origine",
+      "status": "Stato",
+      "statusPending": "In sospeso",
+      "statusPaid": "Pagato",
+      "statusCancelled": "Annullato"
+    }
   },
   "publicBooking": {
     "bookAnAppointment": "Prenota un appuntamento",
@@ -1006,6 +1049,7 @@
     "paymentMethods": {
       "card": "Carta",
       "cash": "Contanti",
+      "pix": "Pix",
       "transfer": "Bonifico",
       "online": "Online"
     },
@@ -1093,49 +1137,50 @@
     "plans": {
       "free": {
         "name": "Free",
-        "price": "$0",
+        "price": "R$ 0",
         "features": [
           "1 dipendente",
-          "100 clienti",
-          "50 prenotazioni/mese",
-          "POS · CRM · Inventario",
-          "Tutte le notifiche"
+          "3 servizi",
+          "20 prenotazioni/mese",
+          "POS · CRM",
+          "Notifiche email"
         ]
       },
       "starter": {
         "name": "Starter",
-        "price": "$19/mese",
+        "price": "R$ 99/mese",
         "features": [
           "5 dipendenti",
-          "Clienti illimitati",
-          "Prenotazioni illimitate"
+          "20 servizi",
+          "200 prenotazioni/mese",
+          "Notifiche WhatsApp"
         ]
       },
       "pro": {
         "name": "Pro",
-        "price": "$39/mese",
+        "price": "R$ 199/mese",
         "features": [
           "15 dipendenti",
-          "Clienti illimitati",
-          "Analisi",
-          "Programma fedeltà",
-          "Dominio personalizzato"
+          "50 servizi",
+          "1.000 prenotazioni/mese",
+          "Segnaletica digitale",
+          "Gestione scorte"
         ]
       },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mese",
+      "business": {
+        "name": "Business",
+        "price": "R$ 349/mese",
         "features": [
           "Dipendenti illimitati",
-          "Sedi multiple",
-          "White-label",
-          "Accesso API"
+          "Servizi illimitati",
+          "Prenotazioni illimitate",
+          "Segnaletica, WhatsApp e scorte"
         ]
       }
     }
   },
   "newClient": {
-      "title": "Nuovo cliente",
+    "title": "Nuovo cliente",
     "backToClients": "← Clienti",
     "fields": {
       "name": "Nome completo *",
@@ -1158,7 +1203,7 @@
   "analytics": {
     "title": "Analisi",
     "proFeatureTitle": "Analisi — Funzionalità Pro",
-    "proFeatureDesc": "Monitora le entrate, i servizi più richiesti e la crescita dei clienti. Disponibile nei piani Pro e Agency.",
+    "proFeatureDesc": "Monitora le entrate, i servizi più richiesti e la crescita dei clienti. Disponibile nei piani Pro e Business.",
     "upgradeButton": "Passa al piano Pro →",
     "seePlansButton": "Vedi tutte le funzionalità dei piani →",
     "periods": {
@@ -1216,5 +1261,72 @@
     },
     "submitButton": "Aggiungi articolo",
     "cancelButton": "Annulla"
+  },
+  "timeOff": {
+    "title": "Assenze",
+    "tabs": {
+      "list": "Tutte",
+      "upcoming": "Prossime"
+    },
+    "types": {
+      "vacation": "Vacanze",
+      "sick": "Malattia",
+      "personal": "Personale",
+      "unpaid": "Non retribuita",
+      "other": "Altro"
+    },
+    "add": "Nuova assenza",
+    "employee": "Dipendente",
+    "selectEmployee": "Seleziona un dipendente",
+    "type": "Tipo",
+    "startDate": "Data inizio",
+    "endDate": "Data fine",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Facoltativo",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "period": "Periodo",
+    "status": "Stato",
+    "actions": "Azioni",
+    "confirmed": "Confermata",
+    "pending": "In attesa",
+    "empty": "Nessuna assenza registrata."
+  },
+  "revenue": {
+    "title": "Fatturato",
+    "tabs": {
+      "monthly": "Mensile",
+      "byService": "Per servizio",
+      "byEmployee": "Per dipendente"
+    },
+    "period": "Periodo",
+    "exportCSV": "Esporta CSV",
+    "transactions": "Transazioni",
+    "gross": "Lordo",
+    "discounts": "Sconti",
+    "net": "Netto",
+    "avgTicket": "Ticket medio",
+    "clients": "Clienti",
+    "empty": "Nessun dato nel periodo.",
+    "service": "Servizio",
+    "timesSold": "Vendite",
+    "revenue": "Ricavi",
+    "employee": "Dipendente"
+  },
+  "occupancy": {
+    "title": "Occupazione",
+    "tabs": {
+      "today": "Oggi",
+      "week": "Settimana"
+    },
+    "activeEmployees": "Dipendenti attivi",
+    "appointments": "Appuntamenti",
+    "onTimeOff": "In pausa",
+    "employee": "Dipendente",
+    "role": "Ruolo",
+    "status": "Stato",
+    "occupancy": "Occupazione",
+    "empty": "Nessun dipendente attivo.",
+    "available": "Disponibile"
   }
 }

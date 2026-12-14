@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+// (mounted state removed: `open` only flips true on a user click, so the
+// portal never renders on the server and no hydration guard is needed.)
 import { createPortal } from 'react-dom'
 import { MoreHorizontal } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -14,12 +16,9 @@ interface Props {
 export function InventoryMoreMenu({ atLimit }: Props) {
   const t = useTranslations('inventory')
   const [open, setOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
   const [coords, setCoords] = useState<{ top: number; right: number } | null>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => setMounted(true), [])
 
   // The trigger sits inside Header's overflow-x-auto actions row (needed to
   // isolate horizontal scroll there — see header.tsx). Per the CSS overflow
@@ -67,7 +66,7 @@ export function InventoryMoreMenu({ atLimit }: Props) {
       >
         <MoreHorizontal className="w-4 h-4" />
       </button>
-      {open && mounted && coords && createPortal(
+      {open && coords && createPortal(
         <div
           ref={panelRef}
           style={{ position: 'fixed', top: coords.top, right: coords.right }}

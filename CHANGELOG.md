@@ -7,6 +7,61 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Commissions module** (`/commissions`, migration `039_commissions.sql`): configurable commission
+  rates per employee and/or per service with a business-wide default (specificity order:
+  employee+service > employee > service > default). Commissions are calculated automatically by a
+  database trigger when a transaction is completed, with manual entries also supported, plus a
+  monthly per-employee report (`commission_report`).
+- **Time-off module** (`/time-off`, migration `040_time_off.sql`): schedule employee absences
+  (vacation, sick, personal, unpaid, other) with overlap prevention per employee, and
+  monthly/upcoming absence views (`v_time_off_monthly`, `v_time_off_upcoming`).
+- **Revenue report** (`/revenue`, migration `041_revenue_report.sql`): period-based revenue views —
+  monthly, daily, by service and by employee — ready for CSV export.
+- **Occupancy dashboard** (`/occupancy`): employee utilization over a chosen period, combining
+  appointments, confirmed time-off and business hours.
+- **PIX as a payment method in the POS terminal**, with the PIX key shown on the payment success
+  screen.
+- **Portuguese batch launchers** for the self-hosted setup: `INSTALAR.bat`, `ABRIR.bat`,
+  `ATUALIZAR.bat` and `DESLIGAR.bat`.
+- Sidebar navigation entries (and translations) for the four new modules.
+
+### Changed
+
+- Translations for the new modules expanded in `messages/pt.json`, `en.json`, `es.json` and
+  `it.json`; regenerated `lib/supabase/database.types.ts` with the new tables, views and functions.
+- `npm test` now uses an explicit glob (`node --test "tests/**/*.test.js"`).
+
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- **Mailkube as an email provider** (`@mailkube/mailkube-node`, a new dependency). Set
+  `MAILKUBE_API_KEY` and `MAILKUBE_FROM_EMAIL` (an address on the API key's domain) in `.env`. SMTP
+  still takes priority when `SMTP_HOST` is set; Mailkube takes priority over Resend, so the
+  `RESEND_API_KEY` placeholder from `.env.example` can stay.
+- **Local SMTP test harness** (dev only): `npm run smtp:capture` starts a throwaway SMTP server that
+  records every message it receives into `scripts/smtp-inbox.json`, and `npm run smtp:test` sends a
+  test email through the real mailer stack to it. Point `SMTP_HOST=127.0.0.1` and `SMTP_PORT` at the
+  capture server to verify your SMTP configuration without sending real mail. Mailer behavior is also
+  covered by unit tests (`tests/unit/mailer*.spec.ts`).
+
+### Fixed
+
+- **PATCH `/api/appointments/[id]` and PATCH `/api/inventory/[id]` returned a 500 error when the id
+  did not exist** (or belonged to another business). They now return a proper 404 `not_found`.
+- **Lint/hydration cleanup** (`settings-tabs`, `time-off-tabs`, `inventory-more-menu`): removed the
+  redundant `mounted` hydration guard in the inventory overflow menu and replaced synchronous
+  `setState` calls inside effect bodies with deferred ones, keeping the SSR output stable and the
+  React hooks lint rules satisfied.
+
+### Changed
+
+- **Node.js 22.** The Docker image and CI move from Node 20, which reached end of life in April 2026,
+  to Node 22. Docker installs pick it up with `docker compose up -d --build`; a manual install needs
+  Node 22 or later.
+
 ### Security
 
 - The Docker image no longer contains your `.env` file (it included `SUPABASE_SERVICE_ROLE_KEY` and other

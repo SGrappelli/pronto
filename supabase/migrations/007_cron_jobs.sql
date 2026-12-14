@@ -5,41 +5,49 @@
 --   автоматически вызывает /api/cron/notify — отправляет напоминания о записях,
 --   благодарности после визита, поздравления с днём рождения и т.д.
 --
--- ВАЖНО — перед запуском этого файла:
+-- Если расширение pg_cron недоступно (например, в локальном Supabase),
+-- миграция пропускается с предупреждением — используйте внешний планировщик
+-- (cron-job.org, Vercel Cron, node-cron и т.д.) для вызова /api/cron/notify
+-- с заголовком Authorization: Bearer {CRON_SECRET}.
 --
---   1. Включите расширение pg_cron в Supabase Dashboard:
---      Database → Extensions → найдите "pg_cron" → включите (Toggle ON)
---
---   2. Убедитесь что расширение pg_net тоже включено:
---      Database → Extensions → "pg_net" → должно быть включено (обычно уже включено)
---
---   3. ЗАМЕНИТЕ два значения-заглушки в этом файле:
---      - YOUR_APP_URL  → ваш реальный домен, например: https://myapp.com
---      - YOUR_CRON_SECRET → значение CRON_SECRET из вашего файла .env
---
---   4. Запустите этот файл в Supabase Dashboard → SQL Editor
+-- Значения подставляются из .env автоматически:
+--   NEXT_PUBLIC_APP_URL, CRON_SECRET
 --
 -- ─────────────────────────────────────────────────────────────────────────────
 
--- Удаляем задачу если уже существует (чтобы можно было перезапустить миграцию)
-select cron.unschedule('pronto-notify') where exists (
-  select 1 from cron.job where jobname = 'pronto-notify'
-);
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'pg_cron') THEN
+    RAISE NOTICE 'pg_cron недоступен — пропускаю настройку cron-задачи (используйте внешний планировщик)';
+    RETURN;
+  END IF;
 
--- Создаём задачу: каждые 15 минут вызываем /api/cron/notify
--- pg_net.http_get — встроенный в Supabase способ делать HTTP-запросы из базы данных
-select cron.schedule(
-  'pronto-notify',        -- имя задачи (уникальное)
-  '*/15 * * * *',         -- расписание: каждые 15 минут
-  $$
-  select net.http_get(
-    url     := '${NEXT_PUBLIC_APP_URL}/api/cron/notify',
-    headers := jsonb_build_object(
-      'Authorization', 'Bearer ${CRON_SECRET}'
-    )
-  ) as request_id;
-  $$
-);
+  -- Устанавливаем расширения, если они ещё не созданы (локальный Supabase
+  -- предоставляет pg_cron/pg_net, но не активирует их автоматически).
+  CREATE EXTENSION IF NOT EXISTS pg_cron;
+  CREATE EXTENSION IF NOT EXISTS pg_net;
+
+  -- Удаляем задачу если уже существует (чтобы можно было перезапустить миграцию)
+  IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'pronto-notify') THEN
+    PERFORM cron.unschedule('pronto-notify');
+  END IF;
+
+  -- Создаём задачу: каждые 15 минут вызываем /api/cron/notify
+  -- pg_net.http_get — встроенный в Supabase способ делать HTTP-запросы из базы данных
+  PERFORM cron.schedule(
+    'pronto-notify',        -- имя задачи (уникальное)
+    '*/15 * * * *',         -- расписание: каждые 15 минут
+    $cron$
+    select net.http_get(
+      url     := '${NEXT_PUBLIC_APP_URL}/api/cron/notify',
+      headers := jsonb_build_object(
+        'Authorization', 'Bearer ${CRON_SECRET}'
+      )
+    ) as request_id;
+    $cron$
+  );
+END
+$$;
 
 -- После запуска можно проверить что задача создана:
 -- SELECT * FROM cron.job WHERE jobname = 'pronto-notify';

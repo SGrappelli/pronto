@@ -5,10 +5,10 @@ import { useState } from 'react'
 const paidPlans = [
   {
     name: 'Starter',
-    monthlyPrice: 19,
-    annualTotal: 190,
-    annualMonthly: 15.83,
-    annualSave: 38,
+    monthlyPrice: 99,
+    annualTotal: 990,
+    annualMonthly: 82.50,
+    annualSave: 198,
     description: 'Para operadores individuales y negocios pequeños.',
     highlight: false,
     popularBadge: undefined as string | undefined,
@@ -17,10 +17,10 @@ const paidPlans = [
   },
   {
     name: 'Pro',
-    monthlyPrice: 39,
-    annualTotal: 390,
-    annualMonthly: 32.50,
-    annualSave: 78,
+    monthlyPrice: 199,
+    annualTotal: 1990,
+    annualMonthly: 165.83,
+    annualSave: 398,
     description: 'Para equipos en crecimiento con necesidades avanzadas.',
     highlight: true,
     popularBadge: 'Más popular',
@@ -28,15 +28,15 @@ const paidPlans = [
     href: '/register',
   },
   {
-    name: 'Agency',
-    monthlyPrice: 79,
-    annualTotal: 790,
-    annualMonthly: 65.83,
-    annualSave: 158,
-    description: 'Para agencias que gestionan varias ubicaciones.',
+    name: 'Business',
+    monthlyPrice: 349,
+    annualTotal: 3490,
+    annualMonthly: 290.83,
+    annualSave: 698,
+    description: 'Para negocios que necesitan recursos ilimitados.',
     highlight: false,
     popularBadge: undefined as string | undefined,
-    cta: 'Empezar Agency',
+    cta: 'Empezar Business',
     href: '/register',
   },
 ]
@@ -83,7 +83,7 @@ export function PricingCards() {
             <p className="text-sm text-gray-500 mt-1">Perfecto para probar Pronto.</p>
           </div>
           <div className="mb-6">
-            <span className="text-4xl font-extrabold text-gray-900">$0</span>
+            <span className="text-4xl font-extrabold text-gray-900">R$ 0</span>
             <span className="text-sm text-gray-500 ml-1">para siempre</span>
           </div>
           <a
@@ -126,17 +126,17 @@ export function PricingCards() {
                   <>
                     <div>
                       <span className="text-4xl font-extrabold text-gray-900">
-                        ${plan.annualMonthly.toFixed(2)}
+                        R$ {plan.annualMonthly.toFixed(2)}
                       </span>
                       <span className="text-sm text-gray-500 ml-1">/mes</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
-                      facturado ${plan.annualTotal}/año · ahorras ${plan.annualSave}
+                      facturado R$ {plan.annualTotal}/año · ahorras R$ {plan.annualSave}
                     </p>
                   </>
                 ) : (
                   <>
-                    <span className="text-4xl font-extrabold text-gray-900">${plan.monthlyPrice}</span>
+                    <span className="text-4xl font-extrabold text-gray-900">R$ {plan.monthlyPrice}</span>
                     <span className="text-sm text-gray-500 ml-1">/mes</span>
                   </>
                 )}

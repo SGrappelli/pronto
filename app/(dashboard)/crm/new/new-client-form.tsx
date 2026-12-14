@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { checkClientLimit } from '@/lib/plan-limits'
 import { DatePicker } from '@/components/ui/date-picker'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -40,6 +41,7 @@ export function NewClientForm({ businessId }: Props) {
   })
   const [saving, setSaving] = useState(false)
   const [errors, setErrors] = useState<{ phone?: string; birthday?: string }>({})
+  const [limitError, setLimitError] = useState<string | null>(null)
 
   function blurPhone() {
     const e = validatePhone(form.phone)
@@ -63,7 +65,34 @@ export function NewClientForm({ businessId }: Props) {
     }
 
     setSaving(true)
+    setLimitError(null)
     const tags = form.tags ? form.tags.split(',').map((t) => t.trim()).filter(Boolean) : []
+
+    // Plan quota check (fail-closed: if the count can't be read, block creation)
+    try {
+      const { data: biz } = await supabase
+        .from('businesses')
+        .select('plan, plan_id, plan_expires_at, subscription_status, trial_ends_at, current_period_end, grace_period_ends_at')
+        .eq('id', businessId)
+        .maybeSingle()
+      const check = await checkClientLimit(supabase, businessId, biz?.plan_id ?? biz?.plan ?? 'free', {
+        plan_id: biz?.plan_id,
+        subscription_status: biz?.subscription_status,
+        trial_ends_at: biz?.trial_ends_at,
+        current_period_end: biz?.current_period_end,
+        grace_period_ends_at: biz?.grace_period_ends_at,
+        plan_expires_at: biz?.plan_expires_at,
+      })
+      if (!check.allowed) {
+        setSaving(false)
+        setLimitError(`Your ${check.plan} plan includes up to ${check.limit} clients (you have ${check.current}). Upgrade in Settings to add more.`)
+        return
+      }
+    } catch (err) {
+      setSaving(false)
+      setLimitError('Could not verify your plan limits. Please try again.')
+      return
+    }
 
     const { data: client } = await supabase.from('clients').insert({
       business_id: businessId,
@@ -83,6 +112,11 @@ export function NewClientForm({ businessId }: Props) {
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      {limitError && (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          {limitError}
+        </div>
+      )}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">{t('fields.name')}</label>
         <input

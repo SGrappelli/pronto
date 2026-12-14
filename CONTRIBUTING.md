@@ -8,7 +8,7 @@ Thank you for your interest in contributing! This document covers everything you
 
 ### Requirements
 
-- Node.js 20+
+- Node.js 22+
 - npm 10+
 - A free [Supabase](https://supabase.com) project (for the database)
 - Git
