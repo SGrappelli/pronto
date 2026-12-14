@@ -9,6 +9,7 @@ import { getTranslations } from 'next-intl/server'
 import { OnboardingChecklist } from '@/components/onboarding-checklist'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
+import { nowISO, todayISO, isoDayOffset, recentDaysISO } from '@/lib/date-window'
 
 const STATUS_STRIPE: Record<string, string> = {
   pending:   '#94a3b8',
@@ -30,8 +31,8 @@ export default async function DashboardPage() {
 
   if (!business.onboarding_completed) redirect('/onboarding')
 
-  const todayStr = new Date().toISOString().slice(0, 10)
-  const sevenDaysAgo = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10)
+  const todayStr = todayISO()
+  const sevenDaysAgo = isoDayOffset(-6)
 
   const [
     { count: clientCount },
@@ -46,14 +47,14 @@ export default async function DashboardPage() {
     supabase.from('appointments').select('id, status')
       .eq('business_id', business.id)
       .gte('starts_at', todayStr)
-      .lt('starts_at', new Date(Date.now() + 86400000).toISOString().slice(0, 10)),
+      .lt('starts_at', isoDayOffset(1)),
     supabase.from('transactions').select('id, amount, payment_method, created_at, clients(name)')
       .eq('business_id', business.id).eq('status', 'completed')
       .order('created_at', { ascending: false }).limit(5),
     supabase.from('appointments')
       .select('id, starts_at, status, clients(name), services(name)')
       .eq('business_id', business.id)
-      .gte('starts_at', new Date().toISOString())
+      .gte('starts_at', nowISO())
       .in('status', ['pending', 'confirmed'])
       .order('starts_at', { ascending: true }).limit(5),
     supabase.from('transactions').select('amount')
@@ -73,10 +74,7 @@ export default async function DashboardPage() {
   ).length
 
   // Sparkline: sum revenue per day for last 7 days
-  const sparklineDays = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(Date.now() - (6 - i) * 86400000)
-    return d.toISOString().slice(0, 10)
-  })
+  const sparklineDays = recentDaysISO(7)
   const sparklineByDay: Record<string, number> = {}
   for (const day of sparklineDays) sparklineByDay[day] = 0
   for (const tx of sparklineRaw ?? []) {

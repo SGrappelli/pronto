@@ -98,7 +98,9 @@ export function InventoryDetailView({ item: initial, movements: initialMovements
 
   async function deleteItem() {
     await supabase.from('inventory_items').delete().eq('id', item.id)
-    window.location.href = '/inventory'
+    // /inventory is a dynamic page (auth + server queries), so router.push refetches
+    // the list fresh on navigation — no stale client-side cache involved.
+    router.push('/inventory')
   }
 
   async function addMovement() {

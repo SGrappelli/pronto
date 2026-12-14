@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/header'
 import { getTranslations } from 'next-intl/server'
 import { OccupancyTabs } from './occupancy-tabs'
 import { getAuthUser } from '@/lib/auth-user'
+import { isoDayOffset } from '@/lib/date-window'
 
 export default async function OccupancyPage() {
   const supabase = await createClient()
@@ -46,7 +47,7 @@ export default async function OccupancyPage() {
       .select('id, employee_id, starts_at, ends_at, status, price')
       .eq('business_id', business.id)
       .gte('starts_at', todayStr)
-      .lt('starts_at', new Date(Date.now() + 86400000).toISOString().slice(0, 10))
+      .lt('starts_at', isoDayOffset(1))
       .in('status', ['pending', 'confirmed', 'completed']),
     supabase
       .from('appointments')

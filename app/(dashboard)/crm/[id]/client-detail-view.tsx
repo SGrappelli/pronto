@@ -131,8 +131,9 @@ export function ClientDetailView({ client: initial, appointments, currency, time
 
   async function deleteClient() {
     await supabase.from('clients').delete().eq('id', client.id)
-    // Hard navigate so /crm list is fetched fresh (bypasses Next.js router cache)
-    window.location.href = '/crm'
+    // /crm is a dynamic page (auth + server queries), so router.push refetches
+    // the list fresh on navigation — no stale client-side cache involved.
+    router.push('/crm')
   }
 
   const stats = [

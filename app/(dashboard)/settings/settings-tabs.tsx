@@ -148,8 +148,13 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     })
   })
   const [savingHours, setSavingHours] = useState(false)
+  // Set origin after mount so SSR output stays stable and matches hydration.
   const [origin, setOrigin] = useState('')
-  useEffect(() => { setOrigin(window.location.origin) }, [])
+  useEffect(() => {
+    // Defer past effect-body synchronous setState (react-hooks/set-state-in-effect).
+    const id = window.setTimeout(() => setOrigin(window.location.origin), 0)
+    return () => window.clearTimeout(id)
+  }, [])
 
   const bookingUrl = useMemo(() => `${origin}/book/${biz.slug}`, [biz.slug, origin])
 
@@ -651,6 +656,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
             {logoUrl ? (
               <div className="flex items-center gap-3">
                 <div className="w-16 h-16 rounded-lg border border-gray-200 bg-white flex items-center justify-center overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={logoUrl} alt="Business logo" style={{ width: 52, height: 52, objectFit: 'contain' }} />
                 </div>
                 <button

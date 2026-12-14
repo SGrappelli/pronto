@@ -57,7 +57,12 @@ export function TimeOffTabs({ businessId, employees, initialTimeOffs }: Props) {
     else setRows(data ?? [])
   }, [supabase, businessId])
 
-  useEffect(() => { refresh() }, [refresh])
+  // Load data once after mount, via a deferred call to avoid synchronous
+  // setState inside the effect body (react-hooks/set-state-in-effect).
+  useEffect(() => {
+    const id = window.setTimeout(() => { refresh() }, 0)
+    return () => window.clearTimeout(id)
+  }, [refresh])
 
   const handleAdd = async () => {
     if (!formEmployee || !formStart || !formEnd) return

@@ -51,6 +51,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **PATCH `/api/appointments/[id]` and PATCH `/api/inventory/[id]` returned a 500 error when the id
   did not exist** (or belonged to another business). They now return a proper 404 `not_found`.
+- **Lint/hydration cleanup** (`settings-tabs`, `time-off-tabs`, `inventory-more-menu`): removed the
+  redundant `mounted` hydration guard in the inventory overflow menu and replaced synchronous
+  `setState` calls inside effect bodies with deferred ones, keeping the SSR output stable and the
+  React hooks lint rules satisfied.
 
 ### Changed
 

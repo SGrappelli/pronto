@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useRef, useSyncExternalStore } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { checkBookingLimit } from '@/lib/plan-limits'
 import { formatInBusinessTimezone, uses12HourClock } from '@/lib/utils'
@@ -153,13 +153,24 @@ function getMonday(date: Date) {
   return d
 }
 
+// Browser-only values read via useSyncExternalStore to avoid setState-in-effect
+// while keeping SSR output deterministic.
+const emptySubscribe = () => () => {}
+
+function useWindowOrigin() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => ''
+  )
+}
+
 export function BookingCalendar({ businessId, slug, timezone, appointments: initial, employees, services, clients: initialClients, businessHours }: Props) {
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('booking')
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()))
-  const [origin, setOrigin] = useState('')
-  useEffect(() => { setOrigin(window.location.origin) }, [])
+  const origin = useWindowOrigin()
   const bookingUrl = useMemo(() => {
     if (process.env.NEXT_PUBLIC_DEPLOYMENT_MODE === 'saas') {
       const baseDomain = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://trypronto.app')
